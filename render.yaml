@@ -1,0 +1,21 @@
+# Render Blueprint — deploy do Marcos com 1 clique (ou quase).
+# Como usar pelo celular: sobe essa pasta pro GitHub (vê o item 7 do README),
+# depois no Render vai em New > Blueprint e conecta o repositório.
+# O Render lê esse arquivo e já cria o serviço com tudo configurado.
+# As variáveis com sync: false o Render pede pra tu preencher na hora
+# (tu coloca teu número e a chave da Groq no painel, nunca nesse arquivo).
+
+services:
+  - type: web
+    name: marcos-bot
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: USE_PAIRING_CODE
+        value: "true"
+      - key: PHONE_NUMBER
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
